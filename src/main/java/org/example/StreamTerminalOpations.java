@@ -1,3 +1,5 @@
+package org.example;
+
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -51,6 +53,16 @@ public class StreamTerminalOpations {
         );
         System.out.println("\nanyMatch (any start with 'S'):");
         System.out.println(anyStartWithS);
+
+
+        List<String> list = Arrays.asList("First","Two","Three","Four","Five");
+        list.stream().limit(3).forEach(System.out::println);
+        list.stream().skip(3).forEach(System.out::println);
+
+       boolean b =  list.stream().noneMatch(l -> l.contains("One") || l.contains("First"));
+       System.out.println(b);
+       Optional<String> findAny = list.stream().findAny();
+       System.out.println(findAny);
     }
 }
 
